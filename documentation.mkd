@@ -1,0 +1,37 @@
+
+# Doku zum MHD-Projekt im LF12 vom 26.11.26
+
+## Anfangsbesprechung
+
+Zu Beginn haben wir uns darüber unterhalten, was genau das Projekt erfordert und wie wir es umsetzen wollen. Wir kamen überein, dass wir im Grunde zunächst nur zwei Tabellen benötigen.
+
+Unser erster Gedanke war, dass wir drei Tabellen benötigen: **Produkte**, **Charge** und **Mitarbeiter**. Die Tabelle „Mitarbeiter“ fiel weg, da Supabase uns bereits ein User-Profil zur Verwaltung der Datenbank bereitstellt. Somit blieben nur noch die Tabellen „Produkte“ und „Charge“.
+
+## Umsetzung
+
+Die Tabellen haben wir zur Besprechung zunächst in Excel erstellt, um zu überprüfen, wie diese aufgebaut sein müssen.
+
+Die Aufgabenverteilung innerhalb des Teams sieht folgendermaßen aus:
+
+- **Sarah:** Aufsetzen der Datenbank
+- **Simón:** Entwicklung des Frontends mit Next.js
+- **Alex:** Entwicklung des Backends mit Supabase
+- **Deniz:** Erstellung dieser Dokumentation
+
+Zur Versionsverwaltung des Projektes nutzen wir GitHub.
+
+## Ist-Zustand
+
+- Datenbank wurde erstellt.
+- Backend ist erfolgreich eingebunden.
+- Projekt wurde auf GitHub hochgeladen.
+
+## To-dos
+
+- Frontend muss fertiggestellt werden.
+- Backend muss fertiggestellt werden.
+- Website muss deployed werden.
+
+## Bilder
+
+Der Dokumentation sind Bilder der Projektumsetzung beigefügt.
