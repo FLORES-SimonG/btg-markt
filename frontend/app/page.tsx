@@ -1,9 +1,20 @@
+import HeaderMenu from "@/components/custom-ui/header-menu";
+import TitleSection from "@/components/custom-ui/title-section";
+import ProductSummary from "@/components/custom-ui/product-summary";
+import ProductTable from "@/components/custom-ui/product-table";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h1 className="text-3xl font-bold text-black dark:text-white">
-        Welcome to the Home Page
-      </h1>
+    <div className="min-h-screen bg-zinc-50 text-foreground dark:bg-background">
+      <HeaderMenu />
+
+      <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+        <TitleSection />
+
+        <ProductSummary />
+
+        <ProductTable />
+      </main>
     </div>
   );
 }
