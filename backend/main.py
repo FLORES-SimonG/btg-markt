@@ -50,3 +50,13 @@ async def updateProductById(product: Product, product_id: int, supabase: Client 
           .execute()
        )
        return response.data
+
+@app.post("/products")
+async def insertNewProduct(product: Product, supabase: Client = Depends(create_supabase)):
+    productJSON = jsonable_encoder(product)
+    response = (
+        await supabase.table("product")
+        .insert(productJSON)
+        .execute()
+    )
+    return response.data
