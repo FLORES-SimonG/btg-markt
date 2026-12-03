@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BTG Markt frontend
 
-## Getting Started
+Next.js App Router with strict TypeScript, Tailwind CSS v4, shadcn/ui
+(Radix Nova), and Lucide React icons.
 
-First, run the development server:
+## Development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run test:lint
+npm run typecheck
+npm run doctor
+npm run check
+npm run build
+```
 
-## Learn More
+Lint allows no warnings and runs before production builds. Type-aware rules
+reject unsafe TypeScript and unhandled promises. Variables, parameters, and
+functions require at least three characters. `console.log` and other debug
+output are forbidden; `console.warn` and `console.error` remain available for
+actionable diagnostics. Inline ESLint overrides are disabled.
 
-To learn more about Next.js, take a look at the following resources:
+React Doctor is installed locally as a development dependency. Run
+`npm run doctor` to inspect React-specific health diagnostics. The command
+disables telemetry, remote scoring, and external dependency-health checks.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## UI conventions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Use Tailwind utilities and semantic tokens from `app/globals.css`.
+- Reuse shadcn components from `components/ui`.
+- Add components with `npx shadcn add <component>`.
+- Use `mergeClassNames` from `@/lib/utils` instead of short `cn` bindings in
+  generated components.
+- Import icons from `lucide-react`; label icon-only controls accessibly.
+- Dark mode follows the operating system preference, preserving the existing
+  behavior for both theme tokens and Tailwind's `dark:` utilities.
+- Keep all documentation and code comments in English.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [AGENTS.md](./AGENTS.md) for contributor and agent requirements. Read the
+installed guides in `node_modules/next/dist/docs` before changing Next.js code.
