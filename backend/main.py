@@ -1,12 +1,18 @@
 from fastapi import FastAPI, Depends
 import os
+from fastapi.encoders import jsonable_encoder
 from supabase import acreate_client, AsyncClient, Client
 from dotenv import load_dotenv
+from pydantic import BaseModel
 
 load_dotenv()
 
 url: str = os.getenv("DB_URL")
 key: str = os.getenv("DB_APIKEY")
+
+class Product(BaseModel):
+   name: str | None = None
+   category: str | None = None
 
 app = FastAPI()
 
@@ -32,3 +38,15 @@ async def getProductById(product_id: int, supabase: Client = Depends(create_supa
       .execute()
    )
    return response.data
+
+@app.put("/products/{product_id}")
+async def updateProductById(product: Product, product_id: int, supabase: Client = Depends(create_supabase)):
+       updatedProduct = product.model_dump(exclude_unset=True)
+       productJSON = jsonable_encoder(updatedProduct)
+       response = (
+          await supabase.table("product")
+          .update(productJSON)
+          .eq("id", product_id)
+          .execute()
+       )
+       return response.data
