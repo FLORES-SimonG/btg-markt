@@ -12,6 +12,10 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000).
 
+The home page is a German-language expiration dashboard mockup. Its figures
+and batches are example data evaluated against a fixed sample date; it is not
+connected to the backend.
+
 ## Quality checks
 
 ```bash
