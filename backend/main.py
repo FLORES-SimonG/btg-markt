@@ -60,3 +60,13 @@ async def insertNewProduct(product: Product, supabase: Client = Depends(create_s
         .execute()
     )
     return response.data
+
+@app.delete("/products/{product_id}")
+async def deleteProductById(product_id: int, supabase: Client = Depends(create_supabase)):
+    response = (
+        await supabase.table("product")
+        .delete()
+        .eq("id", product_id)
+        .execute()
+    )
+    return response.data
