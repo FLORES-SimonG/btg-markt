@@ -5,6 +5,11 @@ import {
   Package,
 } from "lucide-react";
 
+export const mockCredentials = {
+  username: "admin",
+  password: "admin123",
+} as const;
+
 export const exampleBatches = [
   {
     product: "Bio-Vollmilch",
