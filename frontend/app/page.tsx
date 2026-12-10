@@ -1,9 +1,11 @@
+import UserLogin from "@/components/custom-ui/user-login";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h1 className="text-3xl font-bold text-black dark:text-white">
-        Login section
-      </h1>
-    </div>
+    <section className="bg-gray-50 dark:bg-gray-900">
+      <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
+        <UserLogin />
+      </div>
+    </section>
   );
 }
