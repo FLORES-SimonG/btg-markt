@@ -61,15 +61,38 @@ export const exampleBatches = [
   },
 ] as const;
 
-export const statusStyles = {
-  Abgelaufen: "bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300",
-  Heute:
-    "bg-orange-50 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300",
-  Bald: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
-  "In Ordnung":
-    "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
-};
+export function statusStylesCheck(date: Date) {
+  const statusStyles = {
+    Abgelaufen: "bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300",
+    Heute:
+      "bg-orange-50 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300",
+    Bald: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
+    InOrdnung:
+      "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
+  };
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const targetDate = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
 
+  const diffTime = targetDate.getTime() - today.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) {
+    return statusStyles.Abgelaufen;
+  }
+  if (diffDays === 0) {
+    return statusStyles.Heute;
+  }
+  if (diffDays <= 7) {
+    return statusStyles.Bald;
+  }
+
+  return statusStyles.InOrdnung;
+}
 export const summary = [
   {
     label: "Chargen insgesamt",

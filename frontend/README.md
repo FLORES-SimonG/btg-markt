@@ -42,8 +42,7 @@ disables telemetry, remote scoring, and external dependency-health checks.
 - Use Tailwind utilities and semantic tokens from `app/globals.css`.
 - Reuse shadcn components from `components/ui`.
 - Add components with `npx shadcn add <component>`.
-- Use `mergeClassNames` from `@/lib/utils` instead of short `cn` bindings in
-  generated components.
+- Use `cn` from `@/lib/utils`.
 - Import icons from `lucide-react`; label icon-only controls accessibly.
 - Dark mode follows the operating system preference, preserving the existing
   behavior for both theme tokens and Tailwind's `dark:` utilities.
