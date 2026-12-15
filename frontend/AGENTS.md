@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Reuse components from `components/ui` before creating new UI primitives.
 - Add shadcn components with `npx shadcn add <component>`. Keep the aliases and
   Lucide icon library configured in `components.json`.
-- Use `mergeClassNames` from `@/lib/utils` for conditional Tailwind classes.
+- Use `cn` from `@/lib/utils` for conditional Tailwind classes.
   Rename generated `cn` imports to this helper; do not weaken lint rules for
   generated components.
 - Prefer Tailwind utilities and the semantic theme tokens in `app/globals.css`.

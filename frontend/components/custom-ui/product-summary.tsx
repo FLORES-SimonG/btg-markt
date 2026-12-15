@@ -1,5 +1,5 @@
 import { summary } from "@/mock/mock";
-import { mergeClassNames } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export default function ProductSummary() {
   return (
@@ -17,7 +17,7 @@ export default function ProductSummary() {
               {item.label}
             </p>
             <span
-              className={mergeClassNames(
+              className={cn(
                 "flex size-10 shrink-0 items-center justify-center rounded-xl",
                 item.iconStyle,
               )}

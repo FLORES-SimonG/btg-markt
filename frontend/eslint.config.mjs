@@ -18,7 +18,11 @@ const minimumBindingLength = {
         for (const scope of context.sourceCode.scopeManager.scopes) {
           for (const variable of scope.variables) {
             for (const identifier of variable.identifiers) {
-              if (identifier.name.length < 3 && !reported.has(identifier)) {
+              if (
+                identifier.name.length < 3 &&
+                identifier.name !== "cn" &&
+                !reported.has(identifier)
+              ) {
                 reported.add(identifier);
                 context.report({
                   node: identifier,

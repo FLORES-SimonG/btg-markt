@@ -1,4 +1,3 @@
-import { ShoppingBasket } from "lucide-react";
 import LogoMarkt from "./logo-markt";
 
 export default function HeaderMenu() {

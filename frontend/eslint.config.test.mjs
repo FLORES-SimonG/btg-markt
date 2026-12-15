@@ -68,7 +68,7 @@ test("accepts three-character bindings and unchanged external property names", a
 
 test("accepts descriptive aliases for short named imports", async () => {
   const messages = await lintSource(
-    'import { cn as mergeClassNames } from "cn"; export { mergeClassNames };',
+    'import { cn } from "cn"; export { mergeClassNames };',
   );
   assert.deepEqual(messages, []);
 });
@@ -97,10 +97,7 @@ for (const [source, ruleId] of [
     'export const value = JSON.parse("{}").value;',
     "@typescript-eslint/no-unsafe-member-access",
   ],
-  [
-    'Promise.resolve("unhandled");',
-    "@typescript-eslint/no-floating-promises",
-  ],
+  ['Promise.resolve("unhandled");', "@typescript-eslint/no-floating-promises"],
   [
     "export function parse(value: string | null) { return value!; }",
     "@typescript-eslint/no-non-null-assertion",

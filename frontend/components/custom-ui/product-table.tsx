@@ -1,8 +1,13 @@
-import { mergeClassNames } from "@/lib/utils";
-import { exampleBatches, statusStyles } from "@/mock/mock";
+import { type Product } from "@/lib/get-all-products";
+import { cn } from "@/lib/utils";
+import { statusStylesCheck } from "@/mock/mock";
 import { CheckCircle2 } from "lucide-react";
 
-export default function ProductTable() {
+interface ProductTableProps {
+  data: Product[] | undefined;
+}
+
+export function ProductTable({ data }: ProductTableProps) {
   return (
     <section
       id="chargen"
@@ -16,7 +21,7 @@ export default function ProductTable() {
           </p>
         </div>
         <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-          {exampleBatches.length} Chargen
+          {data?.length ?? 0} Chargen
         </span>
       </div>
       <div className="overflow-x-auto">
@@ -41,32 +46,34 @@ export default function ProductTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {exampleBatches.map((batch) => (
+            {data?.map((product) => (
               <tr
-                key={batch.batch}
+                key={product.id}
                 className="transition-colors hover:bg-muted/30"
               >
                 <td className="px-5 py-4 sm:px-6">
-                  <p className="font-medium">{batch.product}</p>
+                  <p className="font-medium">{product.name}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {batch.category}
+                    {product.category}
                   </p>
                 </td>
                 <td className="px-5 py-4 text-muted-foreground">
-                  {batch.batch}
+                  {product.name}
                 </td>
-                <td className="px-5 py-4">{batch.expiry}</td>
+                <td className="px-5 py-4">
+                  {new Date(product.expiry ?? "").toLocaleDateString()}
+                </td>
                 <td className="px-5 py-4 text-muted-foreground">
-                  {batch.quantity}
+                  {product.quantity}
                 </td>
                 <td className="px-5 py-4">
                   <span
-                    className={mergeClassNames(
+                    className={cn(
                       "inline-flex rounded-full px-2.5 py-1 text-xs font-medium",
-                      statusStyles[batch.status],
+                      product.expiry && statusStylesCheck(product.expiry),
                     )}
                   >
-                    {batch.status}
+                    {new Date(product.expiry ?? "").toLocaleDateString()}
                   </span>
                 </td>
               </tr>

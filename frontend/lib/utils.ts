@@ -1,1 +1,1 @@
-export { cn as mergeClassNames } from "cn";
+export { cn } from "cn";
